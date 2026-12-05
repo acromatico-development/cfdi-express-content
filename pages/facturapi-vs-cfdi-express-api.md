@@ -75,7 +75,7 @@ Las docs y los SDKs son la experiencia de desarrollador clásica. Facturapi las 
 Lo que publicamos (landing + este blog, septiembre 2026):
 
 - **Skill de agente:** `npx skills add CFDI-Express/skills`. La IA integra el API en tu stack (Cursor, Claude Code y clientes compatibles).
-- **~$1 MXN por timbre**, recargas de **$100 a $50,000 MXN** con tarjeta (Stripe). Sin mínimos ni contrato del producto API.
+- **~$1 MXN por timbre**, recargas de **$100 a $100,000 MXN** con tarjeta (Stripe). Sin mínimos ni contrato del producto API.
 - Sandbox ilimitado con `sk_test_`. Producción con `sk_live_`.
 - Idempotencia (`Idempotency-Key`), errores `problem+json`, docs Scalar.
 - Ciclo: facturas PUE/PPD/globales, [complementos de pago](/blog/lanzamiento-cfdi-express-api), notas de crédito, cancelación con acuse.
