@@ -131,7 +131,7 @@ La API se paga **solo por lo que timbras**, sin mensualidad, sin mínimos y sin 
 
 - **Sandbox gratis** e ilimitado con tu llave `sk_test_`.
 - **$1 MXN por timbre** en producción, con saldo prepagado.
-- Recargas de **$100 a $50,000 MXN** con tarjeta vía Stripe.
+- Recargas de **$100 a $100,000 MXN** con tarjeta vía Stripe.
 - Si timbras mucho volumen, escríbenos a [hola@cfdi.express](mailto:hola@cfdi.express).
 - Multi-CSD y catálogos SAT sin costo extra. Cada CFDI que se timbra consume un timbre: facturas, complementos de pago (REP), notas de crédito, nómina, retenciones y también las cancelaciones.
 
