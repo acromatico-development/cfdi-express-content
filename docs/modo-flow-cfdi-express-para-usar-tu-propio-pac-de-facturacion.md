@@ -16,7 +16,7 @@ El timbrado real lo ejecuta tu PAC, usando la automatización que tú diseñes e
 
 ## ¿Cuándo usar Modo Flow?
 
-- Ya tienes un PAC con el que quieres seguir timbrando (Edicom, SW, Finkok, un ERP propio, etc.).
+- Ya tienes un PAC con el que quieres seguir timbrando (Edicom, Finkok, un ERP propio, etc.).
 - Necesitas que los CFDIs se generen en tu sistema contable/ERP y no en una herramienta externa.
 - Tu negocio maneja reglas de facturación particulares que procesa tu propio sistema antes de timbrar.
 - Quieres evitar el cargo por facturación de CFDI Express (Modo Flow igual consume uso de facturación, pero el timbrado lo hace tu PAC).
