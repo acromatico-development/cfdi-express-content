@@ -1,7 +1,7 @@
 ---
 title: "Facturar donativos con el Complemento Donatarias 1.1 (API y MCP)"
-description: "Timbra el comprobante de un donativo deducible con el Complemento Donatarias 1.1 desde la API o el MCP de CFDI Express: oficio de autorización, uso D04, G03 o S01, PUE y ObjetoImp 01."
-keywords: "complemento donatarias 1.1, donatarias autorizadas, factura de donativo, recibo deducible, cfdi donativo, oficio de autorización SAT, uso D04, donativos G03, factura global donativos S01, ObjetoImp 01, 84101600, M4, donat:Donatarias, cuotas de recuperación, CFDI Express API, MCP"
+description: "Timbra el comprobante de un donativo deducible con el Complemento Donatarias 1.1 desde la API o el MCP de CFDI Express: oficio de autorización, uso D04, G03 o S01 (S01 para un donante en RESICO 626), PUE y ObjetoImp 01."
+keywords: "complemento donatarias 1.1, donatarias autorizadas, factura de donativo, recibo deducible, cfdi donativo, oficio de autorización SAT, uso D04, donativos G03, factura global donativos S01, donativo RESICO 626 S01, CFDI40161, ObjetoImp 01, 84101600, M4, donat:Donatarias, cuotas de recuperación, CFDI Express API, MCP"
 ---
 # Cómo facturar donativos con el Complemento Donatarias 1.1
 
@@ -66,7 +66,9 @@ Si la factura lleva `donatarias`, la API revisa estas reglas antes de timbrar. S
 | Solo factura de ingreso | `POST /v1/invoices`. Las notas de crédito no aceptan `donatarias` (ver [Errores](#errores)). |
 | Pago en una sola exhibición | `metodoPago` `"PUE"`. |
 | No objeto de impuesto (ObjetoImp `01`) en todos los conceptos | `taxable: false` en cada elemento de `items`, sin `ivaExempt`, `ivaRate` ni `iepsRate`. Sin `shipping`: el envío siempre causa impuesto. |
-| Uso de CFDI según el donante | `"D04"` (Donativos) si el donante es persona física (RFC de 13 caracteres). `"G03"` si es persona moral (RFC de 12). `"S01"` en una factura global a público en general (`XAXX010101000`, «PUBLICO EN GENERAL» e `informacionGlobal`). |
+| Uso de CFDI según el donante | `"D04"` (Donativos) o `"S01"` si el donante es persona física (RFC de 13 caracteres): `D04` cuando su régimen lo admite y `S01` cuando tributa en RESICO (`626`). `"G03"` si es persona moral (RFC de 12). `"S01"` en una factura global a público en general (`XAXX010101000`, «PUBLICO EN GENERAL» e `informacionGlobal`). |
+
+Para una persona física, `D04` es el uso recomendado siempre que su régimen lo admita. El catálogo del SAT no admite `D04` con el régimen `626` (Régimen Simplificado de Confianza): a un donante en RESICO, la factura va con `"regimenFiscal": "626"` y `"usoCfdi": "S01"`. Si mandas `D04` con `626`, la API responde 400 `invalid_receiver` con CFDI40161 (ver [Errores](#errores)). Es el criterio de la [pregunta 13 de las preguntas frecuentes del SAT sobre el CFDI de donatarias](https://www.sat.gob.mx/minisitio/DonatariasAutorizadas/documentos/preguntasfrecuentes/CFDI.pdf). Disponible desde la **v1.64.2**.
 
 Un RFC genérico fuera de una factura global (`XAXX010101000` nominativo o `XEXX010101000` para un donante extranjero) conserva el uso `S01`, como cualquier factura con RFC genérico.
 
@@ -220,7 +222,7 @@ El PDF timbrado, y el HTML y el PDF de la vista previa, muestran un bloque **Don
 
 <h2 id="errores">Errores</h2>
 
-Todos son **400** con `Content-Type: application/problem+json` (RFC 7807) y `code` `validation_error`. Se responden antes de timbrar, así que no se consume timbre. `errors[]` trae un elemento por cada regla que falla, con `path` (el campo a corregir) y `message`. Los textos vienen en inglés, como el resto de la API.
+Todos son **400** con `Content-Type: application/problem+json` (RFC 7807) y `code` `validation_error`. Se responden antes de timbrar, así que no se consume timbre. `errors[]` trae un elemento por cada regla que falla, con `path` (el campo a corregir) y `message`. Los textos de las reglas de Donatarias vienen en inglés, como el resto de la API. El de RESICO con `D04` sale de la validación del receptor: trae `subcode` `invalid_receiver` y `satCode`, y su mensaje viene en español.
 
 | Caso | `message` | `path` |
 |---|---|---|
@@ -230,7 +232,8 @@ Todos son **400** con `Content-Type: application/problem+json` (RFC 7807) y `cod
 | `metodoPago` distinto de `PUE`. | `Donatarias invoices must be PUE (SAT rule)` | `metodoPago` |
 | Algún concepto no es ObjetoImp `01` (sin `taxable: false`, o con `ivaExempt`, `ivaRate` o `iepsRate`). | `Donatarias invoices require ObjetoImp 01 (no objeto de impuesto) on every concepto — use taxable: false; do not send ivaExempt` | `items` |
 | La factura lleva `shipping`. | `Donatarias invoices require ObjetoImp 01 (no objeto de impuesto) on every concepto — shipping is always taxed; drop shipping` | `shipping` |
-| Donante persona física con uso distinto de `D04`. | `Donatarias invoices to a persona física require usoCfdi D04` | `usoCfdi` |
+| Donante persona física con uso distinto de `D04` y `S01`. | `Donatarias invoices to a persona física require usoCfdi D04 (Donativos) or S01 (Sin efectos fiscales, for a régimen that does not admit D04 such as RESICO 626)` | `usoCfdi` |
+| Donante persona física en RESICO (`regimenFiscal` `626`) con uso `D04`. Usa `S01`. | `subcode` `invalid_receiver`, `satCode` `CFDI40161`: el mensaje viene en español y empieza con `CFDI40161:`, como el resto de las [validaciones del receptor](/docs/validar-datos-del-receptor). | `usoCfdi` |
 | Donante persona moral con uso distinto de `G03`. | `Donatarias invoices to a persona moral require usoCfdi G03` | `usoCfdi` |
 | Factura global con uso distinto de `S01`. | `Donatarias global invoices require usoCfdi S01` | `usoCfdi` |
 | `donatarias` en una nota de crédito (desde la v1.64.1). | `donatarias only applies to income invoices (TipoDeComprobante I) — a credit note (egreso) cannot carry the Complemento Donatarias; issue the donation receipt with POST /v1/invoices` | `donatarias` |
@@ -243,10 +246,10 @@ Por ejemplo, una factura a persona física con `PPD` y `G03`:
   "title": "Validation error",
   "status": 400,
   "code": "validation_error",
-  "detail": "Donatarias invoices must be PUE (SAT rule). Donatarias invoices to a persona física require usoCfdi D04",
+  "detail": "Donatarias invoices must be PUE (SAT rule). Donatarias invoices to a persona física require usoCfdi D04 (Donativos) or S01 (Sin efectos fiscales, for a régimen that does not admit D04 such as RESICO 626)",
   "errors": [
     { "path": "metodoPago", "message": "Donatarias invoices must be PUE (SAT rule)" },
-    { "path": "usoCfdi", "message": "Donatarias invoices to a persona física require usoCfdi D04" }
+    { "path": "usoCfdi", "message": "Donatarias invoices to a persona física require usoCfdi D04 (Donativos) or S01 (Sin efectos fiscales, for a régimen that does not admit D04 such as RESICO 626)" }
   ]
 }
 ```
@@ -261,7 +264,7 @@ En el [servidor MCP](/docs/api/mcp), `create_invoice` y `preview_invoice` recibe
 
 - **Pedirte el número y la fecha del oficio** de autorización, sin inventarlos.
 - Omitir la leyenda para usar la oficial del SAT, salvo que le des otra.
-- Usar `PUE`, `taxable: false` en cada concepto, sin envío, y el uso `D04`, `G03` o `S01` según el donante.
+- Usar `PUE`, `taxable: false` en cada concepto, sin envío, y el uso `D04`, `G03` o `S01` según el donante (`S01` para una persona física en RESICO `626`).
 - Tener en cuenta las claves que recomienda la guía del SAT (`84101600` / `M4` para dinero, `01010101` / `ACT` para la global en efectivo, forma `12` para especie).
 
 El resumen de `preview_invoice` incluye una línea con el complemento: oficio, fecha y leyenda. Los errores son los mismos que en la API REST, así que el agente corrige y reintenta.
@@ -270,7 +273,7 @@ Por ejemplo, en Claude o ChatGPT:
 
 > Haz el recibo de donativo de Perla Garnica Duarte, RFC GADP801005Q25, CP 23300, régimen 605: donó $6,000 por transferencia para el cuidado del medio ambiente. Somos donataria autorizada, oficio 600-01-06-00-00-2023-1234 del 15 de septiembre de 2023.
 
-El agente arma la factura con uso `D04`, `84101600` / `M4` y el complemento, te muestra la vista previa y timbra cuando la apruebas. Si no le das el oficio, te lo pide.
+El agente arma la factura con uso `D04` (el régimen 605 lo admite; con RESICO 626 sería `S01`), `84101600` / `M4` y el complemento, te muestra la vista previa y timbra cuando la apruebas. Si no le das el oficio, te lo pide.
 
 ## Cuotas de recuperación
 
@@ -285,7 +288,7 @@ Las cuotas de recuperación (lo que una donataria cobra por un bien o servicio, 
 ## Preguntas frecuentes
 
 **¿Qué uso de CFDI lleva un recibo de donativo?**
-D04 (Donativos) si el donante es persona física, G03 si es persona moral y S01 en una factura global a público en general. Con otro uso, la API responde 400.
+Si el donante es persona física, D04 (Donativos) cuando su régimen lo admite, o S01 si tributa en RESICO (régimen 626): D04 con 626 responde 400 con CFDI40161. G03 si es persona moral y S01 en una factura global a público en general. Con otro uso, la API responde 400.
 
 **¿Tengo que escribir la leyenda?**
 No. Si omites donatarias.leyenda, la factura lleva la leyenda oficial del SAT. Si mandas tu propio texto, no puede ir vacío.
@@ -307,7 +310,7 @@ Sí. El servidor MCP acepta donatarias en create_invoice y preview_invoice, con 
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type": "Question", "name": "¿Qué uso de CFDI lleva un recibo de donativo?", "acceptedAnswer": {"@type": "Answer", "text": "D04 (Donativos) si el donante es persona física, G03 si es persona moral y S01 en una factura global a público en general. Con otro uso, la API responde 400."}},
+    {"@type": "Question", "name": "¿Qué uso de CFDI lleva un recibo de donativo?", "acceptedAnswer": {"@type": "Answer", "text": "Si el donante es persona física, D04 (Donativos) cuando su régimen lo admite, o S01 si tributa en RESICO (régimen 626): D04 con 626 responde 400 con CFDI40161. G03 si es persona moral y S01 en una factura global a público en general. Con otro uso, la API responde 400."}},
     {"@type": "Question", "name": "¿Tengo que escribir la leyenda?", "acceptedAnswer": {"@type": "Answer", "text": "No. Si omites donatarias.leyenda, la factura lleva la leyenda oficial del SAT. Si mandas tu propio texto, no puede ir vacío."}},
     {"@type": "Question", "name": "¿Un donativo puede llevar IVA?", "acceptedAnswer": {"@type": "Answer", "text": "No. Todos los conceptos van como no objeto de impuesto (ObjetoImp 01): taxable: false, sin ivaExempt, ivaRate ni iepsRate, y sin envío."}},
     {"@type": "Question", "name": "¿Puedo facturar un donativo en PPD?", "acceptedAnswer": {"@type": "Answer", "text": "No. El SAT pide PUE en los comprobantes de donativos. Con PPD, la API responde 400."}},
