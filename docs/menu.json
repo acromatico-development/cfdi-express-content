@@ -170,6 +170,11 @@
     "completed": true
   },
   {
+    "title": "Facturar donativos (Complemento Donatarias 1.1)",
+    "document": "facturar-donativos-donatarias.md",
+    "completed": true
+  },
+  {
     "title": "Vista previa de la factura antes de timbrar (MCP y API)",
     "document": "vista-previa-factura-antes-de-timbrar.md",
     "completed": true
