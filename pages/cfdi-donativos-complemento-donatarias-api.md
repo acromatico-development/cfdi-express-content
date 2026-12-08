@@ -1,13 +1,15 @@
 ---
 title: "CFDI de donativos: Complemento Donatarias 1.1 por API"
 description: "Emite el CFDI 4.0 de un donativo con Complemento Donatarias 1.1 por API: oficio, leyenda, usos D04, G03 o S01, y solo método PUE."
-image: ""
+image: "https://videos.acromatico.dev/api/images/assets/3a564f1f-70fb-41d1-910a-4f17a0b41331.png"
 author: "Rafael González"
 date: "2026-12-06"
 keywords: "complemento donatarias 1.1, CFDI de donativos, cómo emitir CFDI de donativos, complemento donatarias CFDI 4.0, factura de donativo CFDI 4.0, recibo de donativo CFDI 4.0, cómo facturar donativos, uso CFDI D04, leyenda donatarias, factura global de donativos S01, complemento donatarias API, timbrar CFDI de donativos por API"
 ---
 
 # Cómo emitir CFDI de donativos con Complemento Donatarias 1.1 por API
+
+![Hero 1600×900 del blog de CFDI Express «Cómo emitir CFDI de donativos con Complemento Donatarias 1.1 por API». Sobre fondo teal oscuro, el titular «CFDI de donativos» en blanco y «Complemento Donatarias 1.1» en dorado, con el subtítulo «por API». Dos tarjetas: el request de POST /v1/invoices con el objeto donatarias (noAutorizacion y fechaAutorizacion) y el bloque «Donatarias» del PDF con el número y la fecha del oficio de autorización y la leyenda. A la derecha, una asesora 3D de cabello rizado, lentes y hoodie teal señala hacia las tarjetas. Pie: cfdi.express.](https://videos.acromatico.dev/api/images/assets/aeca3224-0aee-44ec-90a2-23d652b89f33.png?format=webp)
 
 El **Complemento Donatarias 1.1** es el nodo que el SAT pide en el CFDI 4.0 de un donativo deducible: el número y la fecha del oficio de autorización, y una leyenda que declara que el comprobante ampara un donativo. Sin ese nodo, el recibo no cubre los requisitos de los donativos deducibles. Desde la versión **1.64** de la [API de CFDI Express](https://cfdi.express/api), el campo opcional `donatarias` está en [`POST /v1/invoices`](https://cfdi.express/docs/api/timbrar-factura#donatarias), en la [vista previa](https://cfdi.express/docs/api/vista-previa-factura) (JSON y [PDF](https://cfdi.express/docs/api/vista-previa-factura-pdf)) y en las herramientas MCP `create_invoice` y `preview_invoice`. Este post cubre qué debe llevar el CFDI y cómo mandarlo por API. La [guía para facturar donativos](https://cfdi.express/docs/facturar-donativos-donatarias) y la [referencia de donatarias](https://cfdi.express/docs/api/timbrar-factura#donatarias) ya están publicadas.
 
