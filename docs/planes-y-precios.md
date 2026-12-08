@@ -1,3 +1,7 @@
+---
+title: "Planes y precios de CFDI Express | Facturación electrónica"
+description: "Planes de CFDI Express por volumen: Standard, Plus, Pro y Enterprise, con cargo mensual, CFDIs incluidos y costo por CFDI adicional. Prueba de 7 días."
+---
 # Planes y Precios
 
 CFDI Express ofrece varios planes conforme al volumen de facturación de tu negocio. La facturación se gestiona a través del sistema de pagos de Shopify y aparece en tu estado de cuenta como una suscripción de app con un cargo recurrente más un cargo por uso (pay-as-you-go) cuando aplica.
