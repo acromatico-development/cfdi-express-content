@@ -19,7 +19,7 @@ El timbrado real lo ejecuta tu PAC, usando la automatización que tú diseñes e
 - Ya tienes un PAC con el que quieres seguir timbrando (Edicom, Finkok, un ERP propio, etc.).
 - Necesitas que los CFDIs se generen en tu sistema contable/ERP y no en una herramienta externa.
 - Tu negocio maneja reglas de facturación particulares que procesa tu propio sistema antes de timbrar.
-- Quieres evitar el cargo por facturación de CFDI Express (Modo Flow igual consume uso de facturación, pero el timbrado lo hace tu PAC).
+- Quieres timbrar con tu propio PAC. Modo Flow igual consume uso de facturación: cada envío registra un uso y solo aplica el plan Standard ($15 USD/mes + $0.10 USD por uso). Los detalles están en [Planes en Modo Flow](/docs/planes-y-precios#planes-en-modo-flow).
 
 ## Configuración del Modo Flow
 
@@ -53,7 +53,7 @@ En tu [lista de órdenes](/docs/ordenes-estatus) y en la pantalla de facturació
 |---|---|---|
 | ¿Quién timbra? | CFDI Express | Tu propio PAC / ERP |
 | ¿Se requiere CSD (.cer/.key)? | Sí, cargado en la app | No |
-| Cargo por CFDI timbrado | Sí, conforme al plan | Sí, se registra el uso igualmente |
+| Cargo por uso | Sí, conforme al plan | Sí, cada envío registra un uso (solo plan Standard) |
 | Acción del botón "Generar CFDI" | Timbra inmediatamente | Dispara el disparador `cfdi-flow-mode` |
 | Correo al cliente | CFDI timbrado adjunto (PDF+XML) | Confirmación "Datos Fiscales Enviados" (sin adjunto) |
 | Cancelación | CFDI Express cancela ante el SAT | Tu PAC la realiza (CFDI Express marca cancelado) |

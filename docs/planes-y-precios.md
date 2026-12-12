@@ -21,10 +21,10 @@ La **facturación global** (juntar ventas a público en general en facturas de h
 
 ## ¿Cómo se cobra?
 
-- **Standard / Discounted / VIP**: cada CFDI timbrado genera un cargo de uso de **$0.10 USD** (pay-as-you-go) además de la suscripción mensual.
-- **Plus / Pro / Enterprise**: los CFDIs dentro de tu cupo incluido no generan cargo. Al rebasar el cupo, cada CFDI adicional se cobra a la tarifa de excedente correspondiente.
+- **Standard / Discounted / VIP**: cada uso genera un cargo de **$0.10 USD** (pay-as-you-go) además de la suscripción mensual.
+- **Plus / Pro / Enterprise**: los usos dentro de tu cupo incluido no generan cargo. Al rebasar el cupo, cada uso adicional se cobra a la tarifa de excedente correspondiente.
 
-El registro del uso ocurre automáticamente cuando se timbra un CFDI (no se factura a tiendas en modo desarrollo de Acromático). Si necesitas ver tu consumo, entra a las [Configuraciones](/docs/configuraciones) para revisar tu plan y el identificador de tu línea de uso.
+Un uso es cualquier movimiento de CFDI: timbrar, cancelar o generar un reporte. La lista completa está en [¿Qué cuenta como un CFDI?](#que-cuenta-como-un-cfdi). El registro del uso ocurre automáticamente en cada movimiento (no se factura a tiendas en modo desarrollo de Acromático). Si necesitas ver tu consumo, entra a las [Configuraciones](/docs/configuraciones) para revisar tu plan y el identificador de tu línea de uso.
 
 ## Cambiar de plan
 
@@ -38,11 +38,21 @@ El registro del uso ocurre automáticamente cuando se timbra un CFDI (no se fact
 
 > Si tu tienda está en un plan **Discounted** o **VIP**, verás únicamente tu plan convenido y no podrás cambiar desde la app; contáctanos para ajustes.
 
-## ¿Qué cuenta como un CFDI?
+<h2 id="que-cuenta-como-un-cfdi">¿Qué cuenta como un CFDI?</h2>
 
-- Cada **CFDI de ingreso** timbrado (incluye facturación al público en general).
+Cada uno de estos movimientos registra **un uso**:
+
+- Cada **CFDI de ingreso** timbrado. Incluye la facturación al público en general y la [factura global](/docs/facturacion-global-mensual): cada CFDI global es un uso, sin importar cuántas órdenes agrupe.
+- Cada **[Nota de Crédito](/docs/notas-de-credito)** timbrada.
 - Cada **[Complemento de Pago](/docs/complementos-de-pago)** timbrado.
-- En [Modo Flow](/docs/modo-flow-cfdi-express-para-usar-tu-propio-pac-de-facturacion), cada solicitud de facturación recibida también registra uso (aun cuando el timbrado lo hace tu PAC).
-- Las **cancelaciones** registran un ajuste: el uso facturado por el CFDI cancelado se decrementa cuando el CFDI se cancela.
+- Cada **[reporte](/docs/reportes)** generado, desde la pantalla de Reportes o con la acción de Shopify Flow «Generar reporte». Un reporte que falla no cuenta.
+- Cada **cancelación** (de un CFDI de ingreso, una factura global, una nota de crédito o un complemento de pago). La cancelación es un uso adicional: **cancelar no devuelve el uso** del CFDI original.
+- En [Modo Flow](/docs/modo-flow-cfdi-express-para-usar-tu-propio-pac-de-facturacion), cada envío de datos fiscales a tu flujo, aunque el timbrado lo haga tu PAC.
+
+Por ejemplo, una factura que timbras y después cancelas son **dos usos**.
+
+<h2 id="planes-en-modo-flow">Planes en Modo Flow</h2>
+
+En [Modo Flow](/docs/modo-flow-cfdi-express-para-usar-tu-propio-pac-de-facturacion) solo aplica el plan **Standard**: $15 USD/mes + $0.10 USD por uso. Plus, Pro y Enterprise no aplican porque incluyen timbres, y en Modo Flow el timbre lo paga el comercio a su propio PAC.
 
 Si tienes dudas o requieres un plan a la medida (grandes volúmenes o acuerdos corporativos), contáctanos a través de [Acromático Development](https://acromatico.dev).
