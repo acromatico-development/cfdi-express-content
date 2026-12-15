@@ -37,7 +37,7 @@ La [facturación global mensual](/docs/facturacion-global-mensual) genera, adem�
 
 ## ¿Generar un reporte tiene costo?
 
-Sí. Cada reporte generado registra **un uso**, igual que un CFDI timbrado, de acuerdo a tu [plan](/docs/planes-y-precios#que-cuenta-como-un-cfdi): $0.10 USD en Standard, o consume tu cupo en Plus, Pro y Enterprise. Cuenta igual si lo generas desde esta pantalla o con la acción de Shopify Flow «Generar reporte». Un reporte que falla no se cobra.
+Sí. Cada reporte generado registra **un uso**, igual que un CFDI timbrado, de acuerdo a tu [plan](/docs/planes-y-precios#que-cuenta-como-un-cfdi): $0.10 USD en Standard, o consume tu cupo en Plus, Pro y Enterprise. Cuenta igual si lo generas desde esta pantalla o con la acción de Shopify Flow «Generar reporte». Un reporte que falla, o uno de un periodo sin datos, no se cobra.
 
 ## Métricas en el dashboard de Reportes
 

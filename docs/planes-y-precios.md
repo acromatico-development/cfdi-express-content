@@ -45,7 +45,7 @@ Cada uno de estos movimientos registra **un uso**:
 - Cada **CFDI de ingreso** timbrado. Incluye la facturación al público en general y la [factura global](/docs/facturacion-global-mensual): cada CFDI global es un uso, sin importar cuántas órdenes agrupe.
 - Cada **[Nota de Crédito](/docs/notas-de-credito)** timbrada.
 - Cada **[Complemento de Pago](/docs/complementos-de-pago)** timbrado.
-- Cada **[reporte](/docs/reportes)** generado, desde la pantalla de Reportes o con la acción de Shopify Flow «Generar reporte». Un reporte que falla no cuenta.
+- Cada **[reporte](/docs/reportes)** generado, desde la pantalla de Reportes o con la acción de Shopify Flow «Generar reporte». Un reporte que falla, o uno de un periodo sin datos, no cuenta.
 - Cada **cancelación** (de un CFDI de ingreso, una factura global, una nota de crédito o un complemento de pago). La cancelación es un uso adicional: **cancelar no devuelve el uso** del CFDI original.
 - En [Modo Flow](/docs/modo-flow-cfdi-express-para-usar-tu-propio-pac-de-facturacion), cada envío de datos fiscales a tu flujo, aunque el timbrado lo haga tu PAC.
 
