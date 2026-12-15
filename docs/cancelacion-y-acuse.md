@@ -14,7 +14,7 @@ CFDI Express permite **cancelar** un CFDI ya timbrado ante el SAT, y descargar e
 4. CFDI Express:
     - Cancela el CFDI ante el SAT.
     - Marca el CFDI con estatus **Cancelado** y actualiza el metafield `$app.facturado` a falso.
-    - Ajusta el uso facturado (decrementa el cargo por uso del CFDI cancelado).
+    - Registra un uso por la cancelación, conforme a tu [plan](/docs/planes-y-precios#que-cuenta-como-un-cfdi). El uso del CFDI original no se devuelve.
     - Dispara el disparador `cfdi-deleted` en [Shopify Flow](/docs/uso-shopify-flow-automatizaciones-cfdi-express).
 
 ## Restricciones al cancelar

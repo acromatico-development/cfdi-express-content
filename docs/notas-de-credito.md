@@ -104,7 +104,7 @@ Los pedimentos de una factura de ingreso se configuran en el producto, la varian
 
 ## ¿Qué cuenta como un uso?
 
-Cada **Nota de Crédito timbrada** registra un cargo de uso igual que cualquier otro CFDI, de acuerdo a tu [plan](/docs/planes-y-precios). La **cancelación** de una Nota de Crédito ajusta el uso (decrementa el cargo, igual que las cancelaciones de CFDI de ingreso).
+Cada **Nota de Crédito timbrada** registra un cargo de uso igual que cualquier otro CFDI, de acuerdo a tu [plan](/docs/planes-y-precios). La **cancelación** de una Nota de Crédito registra otro uso: cancelar no devuelve el uso de la nota, igual que con los CFDI de ingreso. El detalle está en [¿Qué cuenta como un CFDI?](/docs/planes-y-precios#que-cuenta-como-un-cfdi).
 
 <h2 id="volver-a-facturar-sin-cancelar-la-original">Volver a facturar sin cancelar la original</h2>
 

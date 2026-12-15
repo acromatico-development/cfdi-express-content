@@ -35,6 +35,10 @@ Cada fila es un CFDI o complemento de pago. El reporte incluye columnas completa
 
 La [facturación global mensual](/docs/facturacion-global-mensual) genera, además, un **CSV** y un **Excel** con **una fila por orden**. Cada fila desglosa el IVA al 0%, al 8% y al 16%, y el IEPS. Ese archivo es el de las órdenes que entraron a la factura global, no el CSV de CFDIs de esta página.
 
+## ¿Generar un reporte tiene costo?
+
+Sí. Cada reporte generado registra **un uso**, igual que un CFDI timbrado, de acuerdo a tu [plan](/docs/planes-y-precios#que-cuenta-como-un-cfdi): $0.10 USD en Standard, o consume tu cupo en Plus, Pro y Enterprise. Cuenta igual si lo generas desde esta pantalla o con la acción de Shopify Flow «Generar reporte». Un reporte que falla, o uno de un periodo sin datos, no se cobra.
+
 ## Métricas en el dashboard de Reportes
 
 La página de Reportes también muestra un resumen de uso: total de CFDIs generados, total de Constancias de Situación Fiscal (CSF) recibidas, total de reportes creados y un cálculo de "tiempo ahorrado" (basado en ~10 min por CFDI y ~30 min por reporte).
