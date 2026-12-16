@@ -1,10 +1,10 @@
 ---
 title: "Webhooks CFDI: notificaciones en tiempo real en CFDI Express API"
-description: "Deja de hacer polling: CFDI Express API envía webhooks firmados (invoice.stamped, cancelaciones, complementos de pago y nómina). Crea el endpoint y verifica CFDI-Signature."
+description: "Deja de hacer polling: CFDI Express API envía webhooks firmados (invoice.stamped, cancelaciones, complementos de pago, nómina y avisos de CSD por vencer). Crea el endpoint y verifica CFDI-Signature."
 image: "https://videos.acromatico.dev/api/images/assets/04989632-9039-468c-be2e-0558d456a0b9.png"
 author: "Rafael González"
 date: "2026-09-12"
-keywords: "webhooks CFDI, webhooks API facturación México, CFDI Express webhooks, eventos invoice.stamped, notificaciones CFDI API, CFDI-Signature, webhook endpoints facturación, evitar polling CFDI, complementos de pago webhooks, nómina webhooks"
+keywords: "webhooks CFDI, webhooks API facturación México, CFDI Express webhooks, eventos invoice.stamped, notificaciones CFDI API, CFDI-Signature, webhook endpoints facturación, evitar polling CFDI, complementos de pago webhooks, nómina webhooks, CSD vencido webhook, aviso vencimiento CSD, csd.expiring, csd.expired, csd_expired"
 ---
 # Lanzamos webhooks en CFDI Express API: deja de hacer polling
 
@@ -41,8 +41,15 @@ El catálogo vivo lo obtienes con `GET /v1/webhook_event_types`. Hoy la API publ
 | `nomina.stamped` | recibo de nómina | Confirmar el CFDI de nómina timbrado |
 | `nomina.stamp_failed` | recibo de nómina | Enterarte si el timbrado de nómina falló |
 | `nomina.cancelled` | recibo de nómina | Reflejar la cancelación en tu nómina |
+| `retencion.stamped` | CFDI de retenciones (plataformas tecnológicas) | Guardar la constancia de retenciones ya timbrada con sus archivos |
+| `retencion.stamp_failed` | CFDI de retenciones | Enterarte si el SAT o el PAC rechazaron la constancia |
+| `retencion.cancelled` | CFDI de retenciones | Reflejar la cancelación aceptada por el SAT |
+| `merchant.manifest_signed` | manifiesto del emisor | Confirmar que el manifiesto quedó firmado ante los PAC (folios y acuses) |
+| `merchant.manifest_failed` | manifiesto del emisor | Detectar una firma de manifiesto rechazada (`lastError` por PAC). Nunca bloquea el timbrado |
+| `csd.expiring` | aviso de CSD | Avisarle al emisor que su CSD vence en 30, 15, 7, 3 o 1 días. Ver [Avisos de CSD por vencer](#avisos-de-csd-por-vencer) |
+| `csd.expired` | aviso de CSD | Avisar que el CSD ya venció y que no se puede timbrar ni cancelar hasta subir uno vigente |
 
-Al crear el endpoint eliges de 1 a 9 eventos (duplicados se colapsan). No tienes que suscribirte a todos.
+Al crear el endpoint eliges de 1 a 16 eventos (duplicados se colapsan). No tienes que suscribirte a todos: cada endpoint recibe solo los tipos que pusiste en `events[]`.
 
 Además, `POST /v1/webhook_endpoints/{id}/test` te manda un evento especial `webhook_endpoint.test` — no forma parte del catálogo de suscripción; sirve para probar que tu URL responde.
 
@@ -59,7 +66,7 @@ Cada entrega lleva un cuerpo con esta forma:
 }
 ```
 
-`data` trae el recurso del evento. Las URLs de archivos se firman **por intento** y en el detalle guardado de la entrega se omiten.
+`data.object` trae el recurso del evento, tal como lo regresa su `GET` (`/v1/invoices/{id}`, `/v1/payments/{id}`, `/v1/nominas/{id}`, `/v1/merchants/{id}/manifest`) en el momento del evento. Las URLs de archivos se firman **por intento** y en el detalle guardado de la entrega se omiten. Los eventos `csd.*` son la excepción: su `data.object` es un aviso con `"object": "csd"`, **no** el recurso de `GET /v1/merchants/{id}/csd`.
 
 ## Paso a paso: de cero a tu primer webhook
 
@@ -140,6 +147,10 @@ export async function POST(request) {
     case "nomina.cancelled":
       await handleNominaEvent(event);
       break;
+    case "csd.expiring":
+    case "csd.expired":
+      await notifyCsdExpiry(event.data.object); // avisa al emisor que renueve su CSD
+      break;
     default:
       break; // incluye webhook_endpoint.test
   }
@@ -193,6 +204,110 @@ Si tu URL falla de forma seguida, el endpoint puede pasar a `disabled` con `disa
 5. Una cancelación (`POST /v1/invoices/{id}/cancel` o el equivalente de pago/nómina) dispara `*.cancelled`.
 
 Sin un cron que pregunte “¿ya?”. Si tu servidor no contestó, tienes `retry` y la bitácora.
+
+## Avisos de CSD por vencer
+
+El Certificado de Sello Digital (CSD) de cada emisor tiene fecha de vencimiento. Cuando vence, la API ya no puede timbrar ni cancelar con él. Para que tu sistema se entere a tiempo, un job diario manda dos eventos: `csd.expiring` antes del vencimiento y `csd.expired` después.
+
+Antes de integrarlos, ten en cuenta cuatro cosas:
+
+- **Solo por webhook.** Las cuentas del API no reciben correo de este aviso (ni el dueño ni los miembros). Si no te suscribes, nadie se entera por esta vía. El indicador «vence en N días» de «Emisores y CSDs» en el dashboard sigue igual.
+- **Opt-in.** Como cualquier tipo, tu endpoint los recibe solo si agregas `csd.expiring` y/o `csd.expired` a sus `events[]` (al crearlo o con `PATCH /v1/webhook_endpoints/{id}`).
+- **Solo live.** Se mandan únicamente con `livemode: true`: los emisores de test mode nunca los reciben. Además, el emisor tiene que tener CSD y no estar borrado ni archivado. Los emisores de la cuenta de plataforma del app de Shopify se omiten; esas tiendas reciben sus [avisos dentro de la app](/docs/avisos-de-csd-por-caducar).
+- **`data.object` es un aviso**, con `"object": "csd"`. No es el recurso de `GET /v1/merchants/{id}/csd`.
+
+### Cuándo llegan
+
+El job corre todos los días a las **09:00, hora de la Ciudad de México**. Los días son **días de calendario de CDMX** (de medianoche a medianoche): `daysLeft` es la fecha CDMX de `validTo` menos la de hoy. El **día 0** es el día en que cae `validTo`.
+
+| Fase | Evento | Días | `cadence` |
+| --- | --- | --- | --- |
+| Antes | `csd.expiring` | 30, 15, 7, 3 y 1 días antes; uno por hito, no diario | `pre:30` `pre:15` `pre:7` `pre:3` `pre:1` |
+| Después (diario) | `csd.expired` | Cada día del día 0 al 14 (15 eventos) | `post:0` … `post:14` |
+| Silencio | — | Días 15 a 20 | — |
+| Después (semanal, sin fin) | `csd.expired` | Días 21, 28, 35… (14 + 7k) hasta que se suba un CSD nuevo | `post:21` `post:28` … |
+
+Las reglas finas, para que no te sorprendan:
+
+- **Si el CSD entra tarde a la ventana** (lo subiste, o te suscribiste, a 12 días del vencimiento), sale enseguida el hito pendiente más cercano: `pre:7` en ese ejemplo. Los hitos que ya pasaron nunca se mandan.
+- **Un día semanal que el job no corrió no se recupera.** El siguiente aviso sale 7 días después; nunca se manda al día siguiente.
+- **Nunca más de un evento de CSD por emisor por día CDMX**, aunque el job corra dos veces.
+- **Subir un CSD nuevo** (otro número de serie, o el mismo con otra vigencia) detiene los eventos del certificado anterior y arranca la cadencia del nuevo desde cero.
+- **El día 0 ya es `csd.expired`**, con `status: "expired"`, aunque `validTo` sea más tarde ese día. El certificado firma hasta `validTo`.
+- **Un hito se registra solo si al menos un endpoint habilitado de la cuenta está suscrito a ese tipo.** Si nadie está suscrito, no se guarda nada, y un endpoint que agregues después recibe el siguiente hito que toque.
+
+### El payload
+
+Ejemplo de `csd.expiring` a 7 días del vencimiento:
+
+```json
+{
+	"id": "<event id>",
+	"object": "event",
+	"type": "csd.expiring",
+	"livemode": true,
+	"created": 1810000000,
+	"data": {
+		"object": {
+			"object": "csd",
+			"merchantId": "<merchant id>",
+			"legalName": "ESCUELA KEMPER URGATE",
+			"rfc": "EKU9003173C9",
+			"serialNumber": "30001000000500003416",
+			"validTo": "2027-05-18T23:59:59.000Z",
+			"status": "active",
+			"daysLeft": 7,
+			"kind": "pre",
+			"milestone": 7,
+			"cadence": "pre:7"
+		}
+	}
+}
+```
+
+`merchantId`, `legalName`, `rfc` y `serialNumber` identifican al emisor y al certificado. El resto:
+
+| Campo | Qué significa |
+| --- | --- |
+| `validTo` | Fin de la vigencia del CSD (ISO 8601, UTC). |
+| `status` | `active` en `csd.expiring`, `expired` en `csd.expired`. |
+| `daysLeft` | Días de calendario CDMX hasta `validTo`: 0 el día que vence, negativo después (−21 el día 21). |
+| `kind` | `pre` (antes del vencimiento) o `post` (desde el día 0). |
+| `milestone` | El número de hito: 30/15/7/3/1 en `pre`; 0–14, 21, 28… en `post`. |
+| `cadence` | `kind:milestone` (`pre:7`, `post:21`): qué aviso es, sin que tengas que recalcular la regla. |
+
+`csd.expired` trae los mismos campos con `type: "csd.expired"`, `status: "expired"`, `kind: "post"` y `cadence` `post:N`.
+
+El payload solo trae datos públicos del certificado: **nunca** el certificado, la llave privada, su contraseña ni material de llaves.
+
+Idempotencia: hay un evento por (`serialNumber` + `validTo`, `cadence`). Un reintento de la misma entrega es el mismo evento; deduplica con `CFDI-Delivery` o `id`, como con cualquier otro. `merchantId` + `serialNumber` + `cadence` también identifica el aviso.
+
+### Mientras tanto: `400 csd_expired` al timbrar y cancelar
+
+Desde el instante en que `now >= validTo`, timbrar y cancelar con ese CSD responde **400** `validation_error` con `subcode` `csd_expired`. El rechazo llega **antes de reservar saldo y antes de llamar al PAC**, así que no se cobra nada.
+
+Aplica a timbrar facturas y su vista previa, notas de crédito, complementos de pago (REP), nóminas y retenciones, y a cancelar facturas, REP, nóminas y retenciones. También a las herramientas MCP equivalentes.
+
+```json
+{
+	"type": "https://api.cfdi.express/docs/errors/validation_error",
+	"title": "Validation error",
+	"status": 400,
+	"code": "validation_error",
+	"detail": "The merchant's CSD expired on 2026-05-18; upload a valid certificate before stamping",
+	"subcode": "csd_expired"
+}
+```
+
+Al cancelar, el `detail` termina en «before cancelling». El mismo `subcode` en `PUT /v1/merchants/{id}/csd` significa otra cosa: el certificado que intentaste subir ya está vencido.
+
+### Qué hacer cuando llega el aviso
+
+1. El emisor tramita un CSD nuevo en el SAT (en CertiSAT Web, con su e.firma) y obtiene el `.cer`, el `.key` y la contraseña.
+2. Súbelo en CFDI Express: en el dashboard, **«Emisores y CSDs» → Reemplazar CSD**, o con `PUT /v1/merchants/{id}/csd`.
+3. Listo: los avisos del certificado anterior se detienen, el timbrado vuelve a funcionar y la cadencia del CSD nuevo arranca desde cero.
+
+Lo práctico es usar `csd.expiring` para avisarle al emisor con tiempo (un correo o una tarea en tu sistema) y `csd.expired` para pausar tus flujos de timbrado y no acumular `400 csd_expired`.
 
 ## Empieza hoy
 
