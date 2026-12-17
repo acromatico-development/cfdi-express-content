@@ -18,7 +18,7 @@ Este post es un comparativo **justo y con cifras públicas**. Todo CFDI gana cua
 
 <div class="ctaBox">
 <p>¿Ya decidiste? Si vendes en Shopify, prueba la app 7 días gratis en el plan Starter. Si timbras desde tu propio sistema, crea tu cuenta API: $1 MXN por timbre, sin mensualidad.</p>
-<p class="ctaActions"><a class="ctaButton" href="https://apps.shopify.com/cfdi-express" data-cta-id="todocfdi_decision_app" data-cta-destination="app">Probar la app 7 días</a> <a class="ctaButton ctaButtonSecondary" href="https://dash.cfdi.express" data-cta-id="todocfdi_decision_api" data-cta-destination="api">Crear cuenta API</a></p>
+<p class="ctaActions"><a class="ctaButton" href="https://apps.shopify.com/cfdi-express" data-cta-id="todocfdi_decision_app" data-cta-destination="app">Probar la app 7 días</a> <a class="ctaButton ctaButtonSecondary" href="https://dash.cfdi.express/sign-up?utm_source=cfdi.express&utm_medium=blog&utm_campaign=todo-cfdi-vs-cfdi-express&utm_content=todocfdi_decision_api" data-cta-id="todocfdi_decision_api" data-cta-destination="api">Crear cuenta API</a></p>
 </div>
 
 El marco fiscal (datos del receptor, global, cancelación) está en [CFDI facturas 4.0](/blog/cfdi-facturas-4-0). Si tu canal es la tienda, el mapa de apps está en [CFDI 4.0 en Shopify 2026](/blog/cfdi-4-0-shopify-2026) y el duelo de apps en [Facturama vs CFDI Express](/blog/facturama-vs-cfdi-express). Aquí comparamos **portal de timbres vs app (y, al final, la API)**.
@@ -45,7 +45,7 @@ Cifras de páginas públicas, **23 de septiembre de 2026**. Si un producto no an
 
 <div class="ctaBox">
 <p>Compara con tu volumen: en la API pagas solo los timbres que usas, con saldo prepagado.</p>
-<p class="ctaActions"><a class="ctaButton" href="https://dash.cfdi.express" data-cta-id="todocfdi_tabla_api" data-cta-destination="api">Crear cuenta y cargar saldo</a></p>
+<p class="ctaActions"><a class="ctaButton" href="https://dash.cfdi.express/sign-up?utm_source=cfdi.express&utm_medium=blog&utm_campaign=todo-cfdi-vs-cfdi-express&utm_content=todocfdi_tabla_api" data-cta-id="todocfdi_tabla_api" data-cta-destination="api">Crear cuenta y cargar saldo</a></p>
 </div>
 
 Todo CFDI es un portal de timbres. CFDI Express es la app de la tienda. Si mezclas el paquete de $365 MXN con los $15 USD de la app, estás cotizando dos productos distintos.
@@ -153,7 +153,7 @@ Captura Digital no publica en estas páginas una API de timbrado para terceros. 
 
 <div class="ctaBox">
 <p>¿Timbras desde tu ERP, CRM o plataforma? Empieza en sandbox con tu llave <code>sk_test_</code> y pasa a producción cuando estés listo.</p>
-<p class="ctaActions"><a class="ctaButton" href="https://dash.cfdi.express" data-cta-id="todocfdi_api_api" data-cta-destination="api">Crear cuenta API</a> <a class="ctaLink" href="/docs" data-cta-id="todocfdi_api_docs" data-cta-destination="docs">Ver la documentación</a></p>
+<p class="ctaActions"><a class="ctaButton" href="https://dash.cfdi.express/sign-up?utm_source=cfdi.express&utm_medium=blog&utm_campaign=todo-cfdi-vs-cfdi-express&utm_content=todocfdi_api_api" data-cta-id="todocfdi_api_api" data-cta-destination="api">Crear cuenta API</a> <a class="ctaLink" href="/docs" data-cta-id="todocfdi_api_docs" data-cta-destination="docs">Ver la documentación</a></p>
 </div>
 
 ## Preguntas frecuentes
