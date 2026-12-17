@@ -229,7 +229,7 @@ Sí. En el MCP, `create_invoice` y `create_credit_note` reciben el mismo `items[
 ## Empieza hoy
 
 1. Abre las [docs interactivas](https://api.cfdi.express/docs) y prueba `POST /v1/invoices` con `sk_test_` y un `pedimentos` de ejemplo.
-2. Crea o entra a tu cuenta en [dash.cfdi.express](https://dash.cfdi.express).
+2. Crea o entra a tu cuenta en [dash.cfdi.express](https://dash.cfdi.express/sign-up?utm_source=cfdi.express&utm_medium=blog&utm_campaign=factura-con-pedimento-cfdi-express-api&utm_content=paso-2).
 3. En producción, arma los 15 dígitos desde el pedimento real (año, aduana, patente, consecutivo) y déjale a la API los dos espacios.
 4. ¿Sin JSON? Conecta el [MCP](https://api.cfdi.express/mcp) y pide la factura con el pedimento en español.
 5. Si aún no tienes la API, el contexto está en [Lanzamos CFDI Express API](/blog/lanzamiento-cfdi-express-api) y en la [landing](https://cfdi.express/api).

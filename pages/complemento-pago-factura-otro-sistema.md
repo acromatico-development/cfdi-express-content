@@ -20,7 +20,7 @@ El paso a paso —qué XML entra, cómo sigue la numeración y cómo ligar una n
 
 El REP es el CFDI con complemento de [recepción de pagos (Pagos 2.0)](http://omawww.sat.gob.mx/tramitesyservicios/Paginas/recepcion_de_pagos.htm).
 
-Si aún no tienes cuenta, créala en [dash.cfdi.express](https://dash.cfdi.express). El timbre cuesta [$1 MXN, sin suscripción](https://cfdi.express/api). Importar un XML cuesta el 20 % del precio por timbre de tu cuenta: $0.20 con el precio de lista. Si el XML va adjunto al REP, esa importación no se cobra; solo se cobra el timbre del complemento.
+Si aún no tienes cuenta, créala en [dash.cfdi.express](https://dash.cfdi.express/sign-up?utm_source=cfdi.express&utm_medium=blog&utm_campaign=complemento-pago-factura-otro-sistema&utm_content=intro). El timbre cuesta [$1 MXN, sin suscripción](https://cfdi.express/api). Importar un XML cuesta el 20 % del precio por timbre de tu cuenta: $0.20 con el precio de lista. Si el XML va adjunto al REP, esa importación no se cobra; solo se cobra el timbre del complemento.
 
 ## Qué puedes importar
 

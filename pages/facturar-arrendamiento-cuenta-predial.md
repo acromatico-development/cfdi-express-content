@@ -88,7 +88,7 @@ Los espacios en los extremos se recortan. Se rechazan guiones, puntos, espacios 
 
 Si llega **201**, el XML y el PDF quedan en el recurso cuando `files.status` es `ready`: [`GET /v1/invoices/{id}`](https://cfdi.express/docs/api/obtener-factura) incluye `files.xmlUrl`, `files.pdfUrl` y `files.zipUrl`. La cuenta predial viaja en el XML del concepto.
 
-La referencia interactiva está en [api.cfdi.express/docs](https://api.cfdi.express/docs). Para probar, una llave `sk_test_` en [dash.cfdi.express](https://dash.cfdi.express).
+La referencia interactiva está en [api.cfdi.express/docs](https://api.cfdi.express/docs). Para probar, una llave `sk_test_` en [dash.cfdi.express](https://dash.cfdi.express/sign-up?utm_source=cfdi.express&utm_medium=blog&utm_campaign=facturar-arrendamiento-cuenta-predial&utm_content=requisitos).
 
 ## Cómo se ve en el XML
 
