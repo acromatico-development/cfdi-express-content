@@ -1,3 +1,6 @@
+---
+title: "Configuraciones | CFDI Express"
+---
 # Configuraciones
 
 La página de **Configuraciones** del app de CFDI Express concentra todos los datos de tu negocio y las opciones de comportamiento de facturación. Para abrirla, entra al app desde el Admin de Shopify y selecciona **Configuraciones** en la navegación.

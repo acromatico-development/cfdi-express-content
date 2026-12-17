@@ -1,3 +1,6 @@
+---
+title: "Uso de Flow para automatizaciones | CFDI Express"
+---
 # Uso de Flow para automatizaciones con CFDI Express
 
 Shopify Flow es la herramienta de Shopify que permite construir flujos de trabajo automatizados a partir de **disparadores** (triggers) y **acciones**. CFDI Express se integra con Shopify Flow para que puedas automatizar el timbrado, la cancelación, la facturación al público en general y los reportes, todo sin código.

@@ -1,3 +1,6 @@
+---
+title: "CFDI de Retenciones para plataformas digitales | CFDI Express"
+---
 # CFDI de Retenciones para plataformas digitales vía API
 
 URL de esta página: https://cfdi.express/docs/retenciones-plataformas-digitales

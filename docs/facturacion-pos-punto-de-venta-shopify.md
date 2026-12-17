@@ -1,3 +1,6 @@
+---
+title: "Facturación desde el POS de Shopify | CFDI Express"
+---
 # Facturación desde el POS (Punto de Venta) de Shopify
 
 Una de las funcionalidades más poderosas y que diferencian a CFDI Express de otras herramientas de facturación en Shopify es la integración directa con el POS (Punto de Venta) de Shopify. Esto permite a los usuarios generar facturas electrónicas de forma automática y rápida desde el propio POS de Shopify, sin necesidad de salir de la plataforma.

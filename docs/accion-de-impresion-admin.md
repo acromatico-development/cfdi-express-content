@@ -1,3 +1,6 @@
+---
+title: "Acción de Impresión de CFDI en Shopify | CFDI Express"
+---
 # Acción de Impresión de CFDI en el Admin de Shopify
 
 CFDI Express agrega una **acción de impresión** en la página de detalle de la orden dentro del Admin de Shopify, para que puedas imprimir el PDF del CFDI directamente sin abrir el app.
