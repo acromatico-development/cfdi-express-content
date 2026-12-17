@@ -16,7 +16,7 @@ CFDI Express ya está disponible en el directorio de conectores de Claude. Antes
 
 ## Qué necesitas antes de empezar
 
-- **Una cuenta de CFDI Express.** La creas en [dash.cfdi.express](https://dash.cfdi.express).
+- **Una cuenta de CFDI Express.** La creas en [dash.cfdi.express](https://dash.cfdi.express/sign-up?utm_source=cfdi.express&utm_medium=blog&utm_campaign=como-facturar-cfdi-desde-claude-sin-instalar-nada&utm_content=requisitos).
 - **Un CSD vigente** (Certificado de Sello Digital) en el emisor con el que vas a facturar.
 - **Saldo de timbres** para timbrar o cancelar. Las vistas previas no timbran y no consumen timbres.
 - **Una cuenta de Claude** donde puedas usar conectores.

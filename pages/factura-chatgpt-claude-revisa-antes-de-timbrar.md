@@ -130,4 +130,4 @@ Sí. En los dos ves la tarjeta con los botones. En agentes que no la muestran, e
 }
 </script>
 
-¿Quieres probarlo? Crea tu cuenta gratis en [dash.cfdi.express](https://dash.cfdi.express), conecta tu agente y haz una factura de prueba, sin validez fiscal, antes de timbrar de verdad.
+¿Quieres probarlo? Crea tu cuenta gratis en [dash.cfdi.express](https://dash.cfdi.express/sign-up?utm_source=cfdi.express&utm_medium=blog&utm_campaign=factura-chatgpt-claude-revisa-antes-de-timbrar&utm_content=cierre), conecta tu agente y haz una factura de prueba, sin validez fiscal, antes de timbrar de verdad.

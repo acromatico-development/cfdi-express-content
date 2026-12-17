@@ -230,7 +230,7 @@ App de CFDI Express para la tienda; API para el resto de canales. Precios distin
 
 ## Empieza por la API (o cotiza los dos sandboxes)
 
-Si el comparativo te dejó en prepago, MCP y $0 de cuota API: abre [cfdi.express/api](https://cfdi.express/api) y crea la llave en [dash.cfdi.express](https://dash.cfdi.express). Docs: [api.cfdi.express/docs](https://api.cfdi.express/docs).
+Si el comparativo te dejó en prepago, MCP y $0 de cuota API: abre [cfdi.express/api](https://cfdi.express/api) y crea la llave en [dash.cfdi.express](https://dash.cfdi.express/sign-up?utm_source=cfdi.express&utm_medium=blog&utm_campaign=facturapi-vs-cfdi-express-api&utm_content=cierre). Docs: [api.cfdi.express/docs](https://api.cfdi.express/docs).
 
 Para verlo en una llamada: [agenda una demo](https://cal.com/team/acromatico-development/cfdi-express) o escribe a [hola@cfdi.express](mailto:hola@cfdi.express).
 

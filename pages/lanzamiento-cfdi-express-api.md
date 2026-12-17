@@ -73,7 +73,7 @@ Llaves `sk_test_`/`sk_live_`, `livemode` en cada recurso, errores `problem+json`
 
 ## Para developers: de registro a primer timbre en minutos
 
-1. **Crea tu cuenta** en [dash.cfdi.express](https://dash.cfdi.express) y obtén tu llave `sk_test_` al instante, con saldo de prueba para el sandbox del SAT.
+1. **Crea tu cuenta** en [dash.cfdi.express](https://dash.cfdi.express/sign-up?utm_source=cfdi.express&utm_medium=blog&utm_campaign=lanzamiento-cfdi-express-api&utm_content=paso-1) y obtén tu llave `sk_test_` al instante, con saldo de prueba para el sandbox del SAT.
 2. **Sube tu CSD** con `POST /v1/merchants` (archivos `.cer` y `.key`). Validamos vigencia, llave↔cert y RFC antes de guardarlo encriptado.
 3. **Timbra tu primer CFDI** con `POST /v1/invoices` — el motor de impuestos calcula todo por ti:
 
@@ -139,7 +139,7 @@ Cada compra de saldo incluye su propia factura (expedida por CFDI Express) — p
 
 ## ¿Cómo empiezo?
 
-1. **Si eres developer o agencia**: crea tu cuenta gratis en [dash.cfdi.express](https://dash.cfdi.express) y timbra tu primer CFDI en modo test hoy mismo.
+1. **Si eres developer o agencia**: crea tu cuenta gratis en [dash.cfdi.express](https://dash.cfdi.express/sign-up?utm_source=cfdi.express&utm_medium=blog&utm_campaign=lanzamiento-cfdi-express-api&utm_content=cierre) y timbra tu primer CFDI en modo test hoy mismo.
 2. **Si vendes en Shopify**: la app de CFDI Express ya incluye todo esto integrado — visita la [app en la tienda de Shopify](https://apps.shopify.com/cfdi-express) y su [landing pública](https://cfdi.express).
 3. **Si tienes dudas**: [agenda una demo](https://cal.com/team/acromatico-development/cfdi-express) o escríbenos a [hola@cfdi.express](mailto:hola@cfdi.express).
 

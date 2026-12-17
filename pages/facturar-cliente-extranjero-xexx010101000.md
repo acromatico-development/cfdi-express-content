@@ -84,7 +84,7 @@ El receptor va en el JSON de `POST /v1/invoices`. `ARG` y `30715436228` son el e
 }
 ```
 
-El resto del cuerpo (emisor, conceptos, forma y método de pago) es el de cualquier factura. La referencia interactiva está en [api.cfdi.express/docs](https://api.cfdi.express/docs). Para probar, una llave `sk_test_` en [dash.cfdi.express](https://dash.cfdi.express). El contexto de la API está en [el anuncio de lanzamiento](/blog/lanzamiento-cfdi-express-api).
+El resto del cuerpo (emisor, conceptos, forma y método de pago) es el de cualquier factura. La referencia interactiva está en [api.cfdi.express/docs](https://api.cfdi.express/docs). Para probar, una llave `sk_test_` en [dash.cfdi.express](https://dash.cfdi.express/sign-up?utm_source=cfdi.express&utm_medium=blog&utm_campaign=facturar-cliente-extranjero-xexx010101000&utm_content=cierre). El contexto de la API está en [el anuncio de lanzamiento](/blog/lanzamiento-cfdi-express-api).
 
 Las instrucciones del [servidor MCP](https://api.cfdi.express/mcp) describen este flujo de cliente extranjero. El sandbox del MCP es `https://api.cfdi.express/mcp/test`.
 

@@ -132,7 +132,7 @@ En el XML de este ejemplo hay un `Pago` y tres `DoctoRelacionado`. Cada document
 
 En el CFDI, el primer documento es la primera factura de `documents` y el resto va ordenado por id.
 
-Para probar, una llave `sk_test_` en [dash.cfdi.express](https://dash.cfdi.express). La referencia interactiva está en [api.cfdi.express/docs](https://api.cfdi.express/docs).
+Para probar, una llave `sk_test_` en [dash.cfdi.express](https://dash.cfdi.express/sign-up?utm_source=cfdi.express&utm_medium=blog&utm_campaign=emitir-rep-varias-facturas-ppd&utm_content=cierre). La referencia interactiva está en [api.cfdi.express/docs](https://api.cfdi.express/docs).
 
 ## Ejemplo: depósito de $6.00 sobre facturas de $5.80
 

@@ -88,7 +88,7 @@ No reutilices `/v1/catalogs/products` para una percepción. Son otros catálogos
 
 ## De cero a primer recibo
 
-1. Cuenta y llave `sk_test_` en [dash.cfdi.express](https://dash.cfdi.express).
+1. Cuenta y llave `sk_test_` en [dash.cfdi.express](https://dash.cfdi.express/sign-up?utm_source=cfdi.express&utm_medium=blog&utm_campaign=facturas-de-nomina-cfdi-express-api&utm_content=paso-1).
 2. Emisor con CSD vía `POST /v1/merchants` (o el que ya tienes).
 3. Timbrar (abajo: RFC de prueba SAT `CACX7605101P8` / `XOCHILT CASAS CHAVEZ`; el `curp` y el NSS son de ejemplo — usa los de la Constancia):
 
@@ -162,7 +162,7 @@ La [landing de la API](https://cfdi.express/api) y [cfdi.express/agente](https:/
 ## Empieza hoy
 
 1. Abre las [docs interactivas](https://api.cfdi.express/docs) y prueba `POST /v1/nominas` con `sk_test_`.
-2. Crea (o entra a) tu cuenta en [dash.cfdi.express](https://dash.cfdi.express).
+2. Crea (o entra a) tu cuenta en [dash.cfdi.express](https://dash.cfdi.express/sign-up?utm_source=cfdi.express&utm_medium=blog&utm_campaign=facturas-de-nomina-cfdi-express-api&utm_content=paso-2).
 3. Si tu nómina ya corre en un ERP o un motor de RH, apunta la corrida a un recibo por empleado y deja los totales al servidor.
 4. ¿Prefieres no escribir el JSON? Conecta el [MCP](https://api.cfdi.express/mcp) a Claude, ChatGPT o Cursor y pide el recibo en español.
 

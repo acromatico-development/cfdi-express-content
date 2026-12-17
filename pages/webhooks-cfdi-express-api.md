@@ -24,7 +24,7 @@ Esto es la **API pública** (`https://api.cfdi.express`), no los webhooks de una
 - **Los fallos también se notifican.** `invoice.stamp_failed` (y los equivalentes de pago y nómina) te evitan asumir que “si no hay UUID, reintento a ciegas”.
 - **Hay bitácora y reintento.** Si tu servidor se cayó, no perdiste el evento: lo ves en las entregas y lo vuelves a mandar.
 
-Si estás evaluando la API por primera vez, el anuncio de lanzamiento está en [Lanzamos CFDI Express API](/blog/lanzamiento-cfdi-express-api). Este post asume que ya tienes (o vas a crear) una llave en [dash.cfdi.express](https://dash.cfdi.express).
+Si estás evaluando la API por primera vez, el anuncio de lanzamiento está en [Lanzamos CFDI Express API](/blog/lanzamiento-cfdi-express-api). Este post asume que ya tienes (o vas a crear) una llave en [dash.cfdi.express](https://dash.cfdi.express/sign-up?utm_source=cfdi.express&utm_medium=blog&utm_campaign=webhooks-cfdi-express-api&utm_content=intro).
 
 ## Qué eventos puedes suscribir
 
@@ -311,7 +311,7 @@ Lo práctico es usar `csd.expiring` para avisarle al emisor con tiempo (un corre
 
 ## Empieza hoy
 
-1. Crea tu cuenta (o entra) en [dash.cfdi.express](https://dash.cfdi.express) y copia una llave `sk_test_`.
+1. Crea tu cuenta (o entra) en [dash.cfdi.express](https://dash.cfdi.express/sign-up?utm_source=cfdi.express&utm_medium=blog&utm_campaign=webhooks-cfdi-express-api&utm_content=paso-1) y copia una llave `sk_test_`.
 2. Declara tu URL con `POST /v1/webhook_endpoints` y **guarda el `whsec_…`**.
 3. Implementa la verificación de `CFDI-Signature` según las [docs de la API](https://api.cfdi.express/docs) y haz `POST .../test`.
 4. Cuando el test llegue en verde, cambia a `sk_live_` y una URL HTTPS de producción.

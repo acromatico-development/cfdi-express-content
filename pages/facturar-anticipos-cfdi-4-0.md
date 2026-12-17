@@ -88,7 +88,7 @@ Hoy la API cubre el procedimiento A. El procedimiento B (factura por el remanent
 
 El paso a paso con los requests está en la guía [Cómo facturar anticipos con CFDI Express](/docs/facturar-anticipos). Las notas de crédito en general están en [Crear una nota de crédito](/docs/api/crear-nota-de-credito).
 
-**[Crea tu llave de prueba en dash.cfdi.express](https://dash.cfdi.express)** y timbra los tres comprobantes en el ambiente de pruebas. ¿Prefieres verlo con tu caso? [Agenda una demo](https://cal.com/team/acromatico-development/cfdi-express) o escribe a [hola@cfdi.express](mailto:hola@cfdi.express).
+**[Crea tu llave de prueba en dash.cfdi.express](https://dash.cfdi.express/sign-up?utm_source=cfdi.express&utm_medium=blog&utm_campaign=facturar-anticipos-cfdi-4-0&utm_content=cierre)** y timbra los tres comprobantes en el ambiente de pruebas. ¿Prefieres verlo con tu caso? [Agenda una demo](https://cal.com/team/acromatico-development/cfdi-express) o escribe a [hola@cfdi.express](mailto:hola@cfdi.express).
 
 ## Preguntas frecuentes
 
