@@ -1,3 +1,6 @@
+---
+title: "Formulario de Facturación (Theme App Block) | CFDI Express"
+---
 # Formulario de Facturación (Theme App Block)
 
 Además de la [Thank You Page](/docs/facturacion-checkout-thank-you-page) y la [página de estado de orden](/docs/facturacion-pagina-estado-de-orden), CFDI Express ofrece un **bloque de tema** (Theme App Block) llamado **"Formulario de Facturación"** que puedes agregar a **cualquier página** de tu tienda para que tus clientes soliciten su factura. Es la opción ideal cuando no usas el checkout estándar de Shopify o quieres un punto de facturación dedicado.

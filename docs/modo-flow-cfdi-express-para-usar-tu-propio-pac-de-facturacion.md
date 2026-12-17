@@ -1,3 +1,6 @@
+---
+title: "Modo Flow: usa tu propio PAC de facturación | CFDI Express"
+---
 # Modo Flow en CFDI Express para usar tu propio PAC de Facturación
 
 CFDI Express normalmente opera en "Modo PAC": nosotros timbramos tus CFDIs usando el Certificado de Sello Digital (CSD) que cargaste y facturamos a través de nuestro PAC. El "Modo Flow" es la alternativa para comercios que ya cuentan con su propio PAC o sistema de facturación y quieren mantener el control directo del timbrado.

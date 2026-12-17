@@ -1,3 +1,6 @@
+---
+title: "Reportes de CFDIs y Complementos de Pago | CFDI Express"
+---
 # Reportes de CFDIs y Complementos de Pago
 
 CFDI Express genera reportes en **CSV** con todas tus facturas y complementos de pago en un rango de fechas, listo para tu contabilidad o importarlo a tu ERP. La generación corre de forma asíncrona en segundo plano, por lo que puedes cerrar la app mientras se procesa.

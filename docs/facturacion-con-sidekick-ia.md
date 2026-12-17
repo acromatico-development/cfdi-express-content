@@ -1,3 +1,6 @@
+---
+title: "Facturación CFDI con Sidekick (IA) | CFDI Express"
+---
 # Facturación CFDI con Sidekick (IA)
 
 Sidekick es el asistente de inteligencia artificial integrado en Shopify. Con la extensión de **CFDI Express** para Sidekick, puedes generar facturas CFDI directamente desde el chat de Sidekick sin salir de tu flujo de trabajo en el admin de Shopify.

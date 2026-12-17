@@ -1,3 +1,6 @@
+---
+title: "Facturación desde el admin de Shopify | CFDI Express"
+---
 # Facturación desde el admin de Shopify
 
 Para poder completar una factura desde el admin de Shopify, sigue los siguientes pasos:

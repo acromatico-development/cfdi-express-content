@@ -1,3 +1,6 @@
+---
+title: "Notificaciones por Correo | CFDI Express"
+---
 # Notificaciones por Correo
 
 CFDI Express envía correos transaccionales al cliente en los momentos clave del proceso de facturación, usando el correo que capturó el cliente en Shopify. Los correos se envían a través de Mailgun e incluyen el logo de tu negocio y la firma "Powered by CFDI Express".

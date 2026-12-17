@@ -1,3 +1,6 @@
+---
+title: "Facturación desde la página de Estado de Orden | CFDI Express"
+---
 # Facturación desde la página de Estado de Orden de Shopify
 
 Además de la [Thank You Page](/docs/facturacion-checkout-thank-you-page), CFDI Express puede aparecer en la **Order Status Page** (la página de estado de orden) del Checkout de Shopify. Esta superficie es útil para que el cliente solicite su factura **después** de haber salido del checkout, por ejemplo, al revisar el estado de su orden desde el historial de su cuenta. Para activar este formulario, sigue los siguientes pasos:

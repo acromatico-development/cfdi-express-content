@@ -1,3 +1,6 @@
+---
+title: "Buscador de Códigos SAT de productos y servicios | CFDI Express"
+---
 # Buscador de Códigos del SAT (productos y servicios)
 
 CFDI Express cuenta con un buscador público de **códigos de producto y servicio del SAT** que te ayuda a encontrar el código correcto para tus productos usando lenguaje natural, sin necesidad de navegar el catálogo manual del SAT.

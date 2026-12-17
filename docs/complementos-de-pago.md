@@ -1,3 +1,6 @@
+---
+title: "Complementos de Pago (PPD) | CFDI Express"
+---
 # Complementos de Pago (PPD)
 
 Cuando una orden se factura con método de pago **PPD (Pago en Parcialidades o Diferido)**, el CFDI original refleja únicamente el monto de la venta y el SAT requiere que, conforme el cliente vaya abonando, generes **Complementos de Pago (Comprobantes de Ingreso con complemento para recepción de pagos)** para amparar cada abono. CFDI Express gestiona la generación y cancelación de complementos de pago directamente desde la app.

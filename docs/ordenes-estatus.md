@@ -1,3 +1,6 @@
+---
+title: "Página de lista de órdenes con estatus | CFDI Express"
+---
 # Página de lista de órdenes con estatus
 
 La página principal que se abre al iniciar el app de CFDI Express es la lista de órdenes con estatus. La tabla está paginada, cada página tiene 20 órdenes ordenadas de la más nueva a la más antigua. Los encabezados de la tabla son: 

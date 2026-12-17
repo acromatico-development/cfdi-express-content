@@ -1,3 +1,6 @@
+---
+title: "Facturación desde la Thank You Page de Shopify | CFDI Express"
+---
 # Facturación desde la Thank You Page del Checkout de Shopify
 
 Uno de los formularios más utilizados en CFDI Express es el de la Thank You Page del Checkout de Shopify. Para poder activar este formulario, sigue los siguientes pasos:

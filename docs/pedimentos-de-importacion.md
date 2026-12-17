@@ -1,3 +1,6 @@
+---
+title: "Pedimentos de importación | CFDI Express"
+---
 # Pedimentos de importación
 
 Si vendes de primera mano mercancía importada, el número de pedimento va en el concepto de la factura (información aduanera del CFDI). En CFDI Express lo guardas en el producto o en la variante, y la factura lo toma de ahí.
