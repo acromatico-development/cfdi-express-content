@@ -46,7 +46,7 @@ Si solo vas a facturar con tu propia cuenta, no necesitas OAuth: usa una llave d
 
 1. Entra a [https://dash.cfdi.express/integradores](https://dash.cfdi.express/integradores) con la cuenta del dueño del espacio de trabajo.
 2. Completa la solicitud. En el caso de uso principal, explica qué hace tu producto y cómo usarían la facturación tus clientes.
-3. Envía la solicitud. Los términos del programa se aceptan al enviar la solicitud.
+3. Acepta los [Términos del Programa de Integradores](https://cfdi.express/terminos/integradores), lo cual es obligatorio, y envía la solicitud. Si ya habías entrado al programa con una versión anterior, se te pedirá aceptar la versión vigente.
 4. Espera nuestra respuesta, que te llegará por correo.
 
 | Estado | Qué significa |
@@ -151,6 +151,14 @@ Por ejemplo, si tu referido hace una recarga de $100, la base sin IVA es de $86.
 5. Recibes un **pago mensual en MXN**.
 
 El dueño del espacio de trabajo consulta el detalle por mes en **Integradores → Comisiones**.
+
+### Cómo cobras tus comisiones
+
+1. El dueño del espacio de trabajo registra en la pestaña **Cobro** de Integradores su CLABE, banco, titular y RFC.
+2. Hacemos el corte el **día 1 de cada mes** y pagamos en MXN por **SPEI**. El mínimo para pagar es de **$1,000 MXN**; si tu saldo es menor, pasa al mes siguiente.
+3. Para facturar tus comisiones, genera la factura desde el panel, con vista previa y retenciones según tu régimen, o sube el XML que generaste en otro sistema. Si tu régimen es el **625**, sube el XML para que nuestro equipo lo revise. Ninguna de estas opciones gasta timbres ni saldo.
+
+El cobro de comisiones se rige por los [Términos del Programa de Integradores](https://cfdi.express/terminos/integradores). Aceptarlos es obligatorio.
 
 | Estado | Qué significa |
 | --- | --- |
