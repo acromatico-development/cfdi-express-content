@@ -38,9 +38,11 @@ Si solo vas a facturar con tu propia cuenta, no necesitas OAuth: usa una llave d
 
 - Una cuenta de CFDI Express. Si no tienes una, [créala gratis](https://dash.cfdi.express/sign-up?utm_source=cfdi.express&utm_medium=blog&utm_campaign=guia-programa-integradores-cfdi-express&utm_content=requisitos); al verificar tu correo recibes **500 timbres de prueba gratis**.
 - Ser el **dueño del espacio de trabajo**, porque solo esa persona puede enviar la solicitud. Para administrar las apps OAuth, el dueño necesita tener su correo verificado.
-- Tener a la mano los cinco datos de la solicitud, que son obligatorios: razón social o nombre comercial; URL de tu producto o sitio; caso de uso principal; timbres que proyectas al mes; y persona de contacto, con su correo.
+- Tener a la mano los seis datos de la solicitud, que son obligatorios: razón social o nombre comercial; RFC mexicano de persona física o moral, con el que facturarás tus comisiones; URL de tu producto o sitio; caso de uso principal; timbres que proyectas al mes; y persona de contacto, con su correo.
 - Para cobrar tus comisiones, emitir un CFDI por ellas.
 - Si vas a integrar tu producto, contar con un servidor donde guardar las credenciales de tu app.
+
+En la solicitud también puedes elegir, de forma opcional, el **emisor de comisiones**: un emisor activo de tu cuenta con el que nos facturas tus comisiones desde el panel; puedes seleccionarlo después en la pestaña **Cobro**.
 
 ## Paso 1. Solicita tu entrada al programa
 
