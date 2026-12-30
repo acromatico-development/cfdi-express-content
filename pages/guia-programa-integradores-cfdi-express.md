@@ -4,6 +4,7 @@ description: "Aprende a solicitar tu entrada al Programa de Integradores de CFDI
 image: "https://videos.acromatico.dev/api/images/assets/f02637eb-5bd0-4392-834b-f973bda55d12.png"
 author: "Rafael González"
 date: "2026-12-29"
+updated: "2026-12-29"
 keywords: "programa de integradores CFDI Express, integradores API CFDI, referidos CFDI Express, OAuth CFDI Express, OAuth PKCE facturación, conectar CFDI Express, comisiones por referidos CFDI, integrar API CFDI"
 ---
 # Guía del programa de integradores de CFDI Express
@@ -13,6 +14,8 @@ keywords: "programa de integradores CFDI Express, integradores API CFDI, referid
 **Respuesta corta:** para entrar al Programa de Integradores, el dueño de tu espacio de trabajo envía una solicitud en [dash.cfdi.express/integradores](https://dash.cfdi.express/integradores). Cuando la aprobemos, puedes conectar tu producto con OAuth, compartir tu link de referidos o hacer las dos cosas, y ganar una comisión por las compras de saldo de las cuentas nuevas que lleguen contigo.
 
 Si desarrollas software para otras empresas o les recomiendas herramientas de facturación, la idea es sencilla: **tus clientes facturan, tú ganas**. En esta guía te explicamos, paso a paso, cómo empezar y cómo consultar tus comisiones.
+
+Si todavía estás evaluando el programa, consulta los beneficios y las comisiones del [Programa de Integradores de CFDI Express](https://cfdi.express/integradores).
 
 ## Qué es el Programa de Integradores
 
@@ -188,6 +191,7 @@ Conecta tu producto con OAuth o comparte tu link de referidos. En cualquiera de 
 
 ## Sigue leyendo
 
+- [Programa de Integradores de CFDI Express](https://cfdi.express/integradores)
 - [Documentación del Programa de Integradores](https://cfdi.express/docs/api/integradores)
 - [Conectar con CFDI Express: documentación de OAuth](https://cfdi.express/docs/api/oauth)
 - [Referencia de la API de CFDI Express](https://cfdi.express/docs/api)
